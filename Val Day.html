@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise for You 💜</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: radial-gradient(circle at 50% 30%, #d0aaff, #9d4edd 40%, #7b2cbf 80%);
+    color: white;
+    overflow: hidden;
+}
+
+/* Main content */
+.container {
+    position: relative;
+    z-index: 2;
+    margin-top: 15vh;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.7);
+}
+
+/* Buttons */
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#yesBtn {
+    background-color: #ff85c1;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px white;
+}
+
+#noBtn {
+    background-color: #5a189a;
+    color: white;
+    position: fixed;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-250px); opacity: 0; }
+}
+
+/* Bunnies */
+.bunny {
+    position: fixed;
+    bottom: 10px;
+    font-size: 40px;
+    animation: hop 1.5s infinite ease-in-out alternate;
+}
+
+@keyframes hop {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+}
+
+/* Sparkles */
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: twinkle 2s ease-in-out forwards;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+    button { font-size: 16px; padding: 12px 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💜🐇</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<audio id="yaySound" src="https://www.soundjay.com/button/beep-07.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const sound = document.getElementById("yaySound");
+
+/* --- RUNAWAY BUTTON (SAFE) --- */
+function moveButton() {
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - buttonWidth;
+    const maxY = window.innerHeight - buttonHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+/* --- YES BUTTON MAGIC --- */
+yesBtn.addEventListener("click", function() {
+
+    sound.play().catch(() => {});
+
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💜";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight - 50 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    setTimeout(() => {
+        alert("YAYYYY 💜🐇 You just made me the happiest person alive!");
+    }, 400);
+});
+
+/* --- BUNNIES --- */
+for (let i = 0; i < 3; i++) {
+    const bunny = document.createElement("div");
+    bunny.classList.add("bunny");
+    bunny.innerHTML = "🐇";
+    bunny.style.left = (20 + i * 30) + "%";
+    document.body.appendChild(bunny);
+}
+
+/* --- CONTINUOUS SPARKLES (ALL OVER SCREEN) --- */
+function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML = "✨";
+
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = Math.random() * window.innerHeight + "px";
+    sparkle.style.fontSize = (12 + Math.random() * 10) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 2000);
+}
+
+setInterval(createSparkle, 180);
+</script>
+
+</body>
+</html>
